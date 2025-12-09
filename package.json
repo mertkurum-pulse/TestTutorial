@@ -1,0 +1,27 @@
+{
+  "name": "RMG-Solitaire-Playable",
+  "version": "1.0.0",
+  "description": "HTML5 playable ad implementation for Klondike Solitaire",
+  "type": "module",
+  "scripts": {
+    "dev": "node build/dev-server.js",
+    "build": "node build/bundle.js",
+    "size": "node -e \"const fs = require('fs'); const stats = fs.statSync('./dist/index.html'); console.log('Bundle size:', (stats.size / 1024 / 1024).toFixed(2), 'MB');\"",
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "keywords": [
+    "solitaire",
+    "klondike",
+    "playable-ad",
+    "html5",
+    "canvas",
+    "applovin"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "express": "^4.18.2",
+    "html-minifier": "^4.0.0",
+    "terser": "^5.26.0"
+  }
+}

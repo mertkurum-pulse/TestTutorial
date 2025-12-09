@@ -1,0 +1,59 @@
+{
+  "backgrounds": {
+    "gameplay": "./assets/backgrounds/Background_Gameplay_Default.png",
+    "radialGradient": "./assets/backgrounds/RadialGradient_02.png"
+  },
+  "cards": {
+    "back": "./assets/cards/Card_Back.png",
+    "front": "./assets/cards/Card_Front.png",
+    "shadow": "./assets/cards/Card_Shadow.png",
+    "container": "./assets/cards/Container_CardHolder_Gameplay.png",
+    "slotFrame": "./assets/cards/SlotFrame.png",
+    "iconRefresh": "./assets/cards/Icon_Refresh.png",
+    "divider": "./assets/cards/Divider_Popup_Green.png",
+    "suits": {
+      "H": "./assets/cards/Card_Suit_Heart.png",
+      "D": "./assets/cards/Card_Suit_Diamond.png",
+      "C": "./assets/cards/Card_Suit_Club.png",
+      "S": "./assets/cards/Card_Suit_Spade.png"
+    },
+    "ranks": {
+      "red": {
+        "1": "./assets/cards/Card_Red_1.png",
+        "2": "./assets/cards/Card_Red_2.png",
+        "3": "./assets/cards/Card_Red_3.png",
+        "4": "./assets/cards/Card_Red_4.png",
+        "5": "./assets/cards/Card_Red_5.png",
+        "6": "./assets/cards/Card_Red_6.png",
+        "7": "./assets/cards/Card_Red_7.png",
+        "8": "./assets/cards/Card_Red_8.png",
+        "9": "./assets/cards/Card_Red_9.png",
+        "10": "./assets/cards/Card_Red_10.png",
+        "11": "./assets/cards/Card_Red_11.png",
+        "12": "./assets/cards/Card_Red_12.png",
+        "13": "./assets/cards/Card_Red_13.png"
+      },
+      "black": {
+        "1": "./assets/cards/Card_Black_1.png",
+        "2": "./assets/cards/Card_Black_2.png",
+        "3": "./assets/cards/Card_Black_3.png",
+        "4": "./assets/cards/Card_Black_4.png",
+        "5": "./assets/cards/Card_Black_5.png",
+        "6": "./assets/cards/Card_Black_6.png",
+        "7": "./assets/cards/Card_Black_7.png",
+        "8": "./assets/cards/Card_Black_8.png",
+        "9": "./assets/cards/Card_Black_9.png",
+        "10": "./assets/cards/Card_Black_10.png",
+        "11": "./assets/cards/Card_Black_11.png",
+        "12": "./assets/cards/Card_Black_12.png",
+        "13": "./assets/cards/Card_Black_13.png"
+      },
+      "white": {
+        "1": "./assets/cards/Card_White_1.png"
+      }
+    }
+  },
+  "ui": {
+    "buttonUndo": "./assets/backgrounds/Button_Undo.png"
+  }
+}

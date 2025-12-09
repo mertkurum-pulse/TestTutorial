@@ -1,0 +1,12 @@
+{
+  "levelSeed": "|||||4D(d),6C(d),3S(d),JC(d),JH(d),10C(d),2S(d),3C(d),KS(d),QH(d),2C(d),7H(d),3H(d),10D(d),6D(d),8S(d),4S(d),7C(d),5H(d),9D(d),KH(d),KD(d),AC(d),7D(d)|KC(u)|JS(d),QD(u)|2D(d),AD(d),10H(u)|AH(d),JD(d),9H(d),3D(u)|5C(d),2H(d),AS(d),10S(d),8D(u)|6S(d),8H(d),QS(d),QC(d),8C(d),7S(u)|9S(d),4C(d),5D(d),5S(d),4H(d),9C(d),6H(u)|",
+  "timerSeconds": 300,
+  "autoCollectAnimationMs": 100,
+  "network": "applovin",
+  "showMoveCounter": true,
+  "pauseOnDrag": false,
+  "drawCount": 3,
+  "showUndo": false,
+  "showHint": false,
+  "tapMoveMode": "foundationOnly"
+}

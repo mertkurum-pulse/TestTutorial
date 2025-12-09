@@ -1,0 +1,217 @@
+{
+  "assetRequirements": {
+    "description": "Complete asset list for Klondike Solitaire matching the example visual style",
+    "background": {
+      "name": "background.png",
+      "description": "Green felt-textured background with subtle gradient",
+      "specifications": {
+        "type": "Texture",
+        "colors": ["#35925F (center)", "#2A7A4E (edges)"],
+        "pattern": "Felt texture with subtle diagonal weave pattern",
+        "size": "Tileable or full-screen (e.g., 1920x1080)"
+      }
+    },
+    "cards": {
+      "cardBack": {
+        "name": "card-back.png",
+        "description": "Card back with blue diamond pattern",
+        "specifications": {
+          "dimensions": "Recommended 180x252px (scaled to fit)",
+          "shape": "Rounded corners (radius ~12% of width)",
+          "border": "Thick white border (~5% of width)",
+          "background": "Blue gradient (#5BA3E8 to #3A7FBD)",
+          "pattern": "White semi-transparent diamond lattice",
+          "shadow": "Soft drop shadow (blur: 10px, offset: 0,3px, opacity: 0.25)"
+        }
+      },
+      "cardFronts": {
+        "name": "Individual card assets (optional if programmatically drawn)",
+        "description": "Each card with specific rank and suit",
+        "specifications": {
+          "dimensions": "Same as card-back (180x252px recommended)",
+          "shape": "Rounded corners matching back",
+          "border": "Thick white border",
+          "background": "Off-white gradient (#FAFAFA to #F5F5F5)",
+          "shadow": "Same as card back",
+          "rankStyle": {
+            "font": "Bold rounded sans-serif (900 weight)",
+            "fontFamily": "Rounded Mplus 1c, Arial Rounded MT Bold, Nunito, Varela Round",
+            "redColor": "#FF4A4A (hearts, diamonds)",
+            "blackColor": "#2C2C2C (clubs, spades)",
+            "positions": "Top-left and bottom-right (bottom-right rotated 180°)"
+          },
+          "suitStyle": {
+            "description": "Rounded, playful suit symbols matching example",
+            "placement": "Corner symbols small, center symbol large",
+            "style": "Custom rounded icons (not standard Unicode)"
+          }
+        }
+      }
+    },
+    "suits": {
+      "suitH": {
+        "name": "suit-hearts.png",
+        "description": "Rounded heart symbol in bright red",
+        "specifications": {
+          "color": "#FF4A4A",
+          "style": "Rounded, playful, chunky",
+          "size": "Recommended 128x128px (transparent background)"
+        }
+      },
+      "suitD": {
+        "name": "suit-diamonds.png",
+        "description": "Rounded diamond symbol in bright red",
+        "specifications": {
+          "color": "#FF4A4A",
+          "style": "Rounded, playful, chunky",
+          "size": "Recommended 128x128px (transparent background)"
+        }
+      },
+      "suitC": {
+        "name": "suit-clubs.png",
+        "description": "Rounded club symbol in deep black",
+        "specifications": {
+          "color": "#2C2C2C",
+          "style": "Rounded, playful, chunky",
+          "size": "Recommended 128x128px (transparent background)"
+        }
+      },
+      "suitS": {
+        "name": "suit-spades.png",
+        "description": "Rounded spade symbol in deep black",
+        "specifications": {
+          "color": "#2C2C2C",
+          "style": "Rounded, playful, chunky",
+          "size": "Recommended 128x128px (transparent background)"
+        }
+      }
+    },
+    "placeholders": {
+      "emptyFoundation": {
+        "name": "foundation-placeholder-[suit].png (4 variants)",
+        "description": "Empty foundation slot with faint suit symbol",
+        "specifications": {
+          "dimensions": "Same as cards",
+          "background": "Semi-transparent dark overlay (rgba(0,0,0,0.15))",
+          "border": "Subtle dark outline",
+          "symbol": "Large faint suit symbol in center (20% opacity)"
+        }
+      },
+      "emptyTableau": {
+        "name": "tableau-placeholder.png",
+        "description": "Empty tableau slot",
+        "specifications": {
+          "dimensions": "Same as cards",
+          "background": "Semi-transparent dark overlay",
+          "border": "Subtle dark outline",
+          "symbol": "None or generic placeholder"
+        }
+      },
+      "emptyWaste": {
+        "name": "waste-placeholder.png",
+        "description": "Empty waste pile slot",
+        "specifications": {
+          "dimensions": "Same as cards",
+          "background": "Semi-transparent dark overlay",
+          "border": "Subtle dark outline"
+        }
+      }
+    },
+    "uiElements": {
+      "buttons": {
+        "newGameButton": {
+          "name": "btn-new-game.png",
+          "description": "Large pill-shaped button",
+          "specifications": {
+            "shape": "Rounded pill (50% border radius)",
+            "colors": "Gradient or solid bright color",
+            "text": "Bold white text",
+            "shadow": "Soft drop shadow"
+          }
+        },
+        "undoButton": {
+          "name": "btn-undo.png",
+          "description": "Circular undo button",
+          "specifications": {
+            "shape": "Circle",
+            "icon": "Curved arrow (undo symbol)",
+            "colors": "White or light background",
+            "shadow": "Soft drop shadow"
+          }
+        },
+        "pauseButton": {
+          "name": "btn-pause.png",
+          "description": "Circular pause button",
+          "specifications": {
+            "shape": "Circle",
+            "icon": "Pause bars",
+            "colors": "White or light background",
+            "shadow": "Soft drop shadow"
+          }
+        }
+      },
+      "hud": {
+        "timerBackground": {
+          "name": "hud-timer.png",
+          "description": "Pill-shaped timer display background",
+          "specifications": {
+            "shape": "Rounded pill",
+            "background": "Semi-transparent white or light color",
+            "text": "Bold dark text for time display"
+          }
+        },
+        "scoreBackground": {
+          "name": "hud-score.png",
+          "description": "Pill-shaped score display background",
+          "specifications": {
+            "shape": "Rounded pill",
+            "background": "Semi-transparent white or light color",
+            "text": "Bold dark text for score"
+          }
+        }
+      }
+    },
+    "fonts": {
+      "cardRank": {
+        "name": "Rounded bold sans-serif",
+        "recommendations": [
+          "Rounded Mplus 1c (Google Fonts)",
+          "Arial Rounded MT Bold",
+          "Nunito (Google Fonts)",
+          "Varela Round (Google Fonts)"
+        ],
+        "weight": "900 (Extra Bold)",
+        "fallback": "Arial, sans-serif"
+      },
+      "ui": {
+        "name": "Clean sans-serif for UI elements",
+        "recommendations": [
+          "Inter",
+          "Roboto",
+          "SF Pro Display"
+        ]
+      }
+    },
+    "implementation": {
+      "notes": [
+        "All card assets should maintain consistent rounded corner radius",
+        "Shadows should be consistent across all card states (front, back, dragging)",
+        "Suit symbols should use the rounded playful style shown in the example",
+        "Waste pile cards overlap by ~25% showing previous cards left-to-right",
+        "Tableau cascade overlap is ~28% of card height",
+        "Top row layout: Foundations (far left) → Waste → Stock (far right)",
+        "All elements maintain the casual mobile-friendly aesthetic"
+      ],
+      "priorityAssets": [
+        "card-back.png (blue diamond pattern)",
+        "suit-hearts.png, suit-diamonds.png, suit-clubs.png, suit-spades.png",
+        "background.png (green felt texture)"
+      ],
+      "optionalAssets": [
+        "Individual card fronts (can be drawn programmatically)",
+        "UI button graphics (can use CSS/canvas drawing)",
+        "Placeholder slots (can be drawn programmatically)"
+      ]
+    }
+  }
+}

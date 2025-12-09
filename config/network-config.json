@@ -1,0 +1,9 @@
+{
+  "network": "applovin",
+  "minInteractions": 3,
+  "storeUrls": {
+    "ios": "https://apps.apple.com/app/your-game",
+    "android": "https://play.google.com/store/apps/details?id=com.your.game",
+    "fallback": "https://example.com/store"
+  }
+}

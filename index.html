@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Klondike Solitaire</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #2d8659;
+      position: relative;
+    }
+
+    #game-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #game-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      background: #2d8659;
+      touch-action: none;
+    }
+
+    #loading-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #2d8659;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      z-index: 1000;
+    }
+
+    #loading-screen h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+      20%, 40%, 60%, 80% { transform: translateX(10px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-screen">
+    <h1>Klondike Solitaire</h1>
+    <div class="spinner"></div>
+    <p style="margin-top: 20px;">Loading...</p>
+  </div>
+
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <script type="module">
+    import Card from './src/core/Card.js';
+    import GameState from './src/core/GameState.js';
+    import GameRules from './src/core/GameRules.js';
+    import Renderer from './src/core/Renderer.js';
+    import InputHandler from './src/core/InputHandler.js';
+    import AppLovinAdapter from './src/networks/AppLovinAdapter.js';
+    import HUD from './src/ui/HUD.js';
+    import ConfigLoader from './src/config/ConfigLoader.js';
+    import AssetLoader from './src/utils/AssetLoader.js';
+
+    class Game {
+      constructor() {
+        this.canvas = document.getElementById('game-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.config = null;
+        this.gameState = null;
+        this.renderer = null;
+        this.inputHandler = null;
+        this.hud = null;
+        this.adNetwork = null;
+        this.assets = {};
+        this.animationFrameId = null;
+        this.userInteractionCount = 0;
+        this.hasPlayedGame = false;
+      }
+
+      async init() {
+        try {
+          await this.loadConfig();
+          await this.loadAssets();
+          this.setupCanvas();
+          this.initializeAdNetwork();
+          this.initializeGame();
+          this.hideLoadingScreen();
+          this.startGameLoop();
+        } catch (error) {
+          console.error('Failed to initialize game:', error);
+          alert(`Game failed to load: ${error.message}`);
+        }
+      }
+
+      async loadConfig() {
+        this.config = await ConfigLoader.loadAll();
+      }
+
+      async loadAssets() {
+        this.assets = await AssetLoader.loadAll(this.config.assets);
+      }
+
+      setupCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        // Set CSS size (what user sees)
+        this.canvas.style.width = `${width}px`;
+        this.canvas.style.height = `${height}px`;
+
+        // Set actual canvas resolution (higher for sharp rendering)
+        this.canvas.width = width * dpr;
+        this.canvas.height = height * dpr;
+
+        // Scale context to match DPR
+        this.ctx.scale(dpr, dpr);
+
+        window.addEventListener('resize', () => {
+          const newDpr = window.devicePixelRatio || 1;
+          const newWidth = window.innerWidth;
+          const newHeight = window.innerHeight;
+
+          this.canvas.style.width = `${newWidth}px`;
+          this.canvas.style.height = `${newHeight}px`;
+          this.canvas.width = newWidth * newDpr;
+          this.canvas.height = newHeight * newDpr;
+
+          // Reset and reapply scale
+          this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+          this.ctx.scale(newDpr, newDpr);
+
+          if (this.renderer) {
+            this.renderer.layout = this.renderer.calculateLayout();
+            this.render();
+          }
+        });
+      }
+
+      initializeAdNetwork() {
+        const networkType = this.config.network.network || 'test';
+
+        if (networkType === 'applovin') {
+          this.adNetwork = new AppLovinAdapter();
+          this.adNetwork.initialize();
+        }
+      }
+
+      initializeGame() {
+        this.gameState = new GameState(this.config);
+        this.renderer = new Renderer(this.canvas, this.assets, this.config);
+        this.renderer.getTableauPileFromRenderer = (index) => this.gameState.tableau[index];
+
+        this.inputHandler = new InputHandler(
+          this.canvas,
+          this.gameState,
+          this.renderer,
+          () => this.onStateChange()
+        );
+
+        this.hud = new HUD(
+          this.config,
+          () => this.onCTAClick(),
+          () => this.onUndoClick(),
+          () => this.onHintClick()
+        );
+
+        this.hud.startTimer();
+        this.hud.onTimerExpired = () => this.onTimerExpired();
+      }
+
+      onStateChange() {
+        this.userInteractionCount++;
+        this.hasPlayedGame = true;
+
+        this.hud.updateMoves(this.gameState.moveCount);
+        this.hud.updateScore(this.gameState.score);
+
+        if (this.gameState.gameWon) {
+          this.onGameWon();
+        }
+
+        this.render();
+      }
+
+      onGameWon() {
+        this.hud.stopTimer();
+        const timeStr = this.hud.elements.timer ? this.hud.elements.timer.textContent : null;
+        this.hud.showWinScreen(this.gameState.score, this.gameState.moveCount, timeStr);
+
+        if (this.adNetwork) {
+          this.adNetwork.trackEvent('game_won', {
+            score: this.gameState.score,
+            moves: this.gameState.moveCount
+          });
+        }
+      }
+
+      onTimerExpired() {
+        this.gameState.gameOver = true;
+        this.hud.showTimeoutScreen(this.gameState.score, this.gameState.moveCount);
+
+        if (this.adNetwork) {
+          this.adNetwork.trackEvent('game_timeout', {
+            score: this.gameState.score,
+            moves: this.gameState.moveCount
+          });
+        }
+      }
+
+      onCTAClick() {
+        const minInteractions = this.config.network.minInteractions || 3;
+        if (!this.hasPlayedGame || this.userInteractionCount < minInteractions) {
+          console.log('User must interact with the game before installing');
+
+          if (this.hud && this.hud.elements.ctaButton) {
+            const btn = this.hud.elements.ctaButton;
+            const originalText = btn.textContent;
+            btn.textContent = 'Play First!';
+            btn.style.animation = 'shake 0.5s';
+
+            setTimeout(() => {
+              btn.textContent = originalText;
+              btn.style.animation = '';
+            }, 1000);
+          }
+
+          if (this.adNetwork) {
+            this.adNetwork.trackEvent('cta_blocked_no_interaction');
+          }
+          return;
+        }
+
+        if (this.adNetwork) {
+          this.adNetwork.openStore();
+          this.adNetwork.trackEvent('cta_clicked', {
+            interactions: this.userInteractionCount,
+            moves: this.gameState.moveCount
+          });
+        }
+      }
+
+      onUndoClick() {
+        if (this.gameState.undo()) {
+          this.onStateChange();
+        }
+      }
+
+      onHintClick() {
+        const hint = GameRules.getHint(this.gameState);
+        if (hint) {
+          console.log('Hint:', hint);
+        }
+      }
+
+      startGameLoop() {
+        const loop = () => {
+          this.render();
+          this.animationFrameId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+
+      render() {
+        this.renderer.render(this.gameState);
+      }
+
+      hideLoadingScreen() {
+        const loadingScreen = document.getElementById('loading-screen');
+        if (loadingScreen) {
+          loadingScreen.style.display = 'none';
+        }
+      }
+    }
+
+    const game = new Game();
+    game.init();
+  </script>
+</body>
+</html>

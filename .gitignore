@@ -1,9 +1,32 @@
+# Python
 .venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
-.DS_Store
 env/
 venv/
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Build output
+dist/
+build/output/
+
+# IDE
 .idea/
 .vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local

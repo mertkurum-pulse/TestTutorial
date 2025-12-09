@@ -1,0 +1,59 @@
+{
+  "theme": {
+    "cards": {
+      "borderRadius": 0.08,
+      "aspectRatio": 1.4,
+      "spacing": 0.01,
+      "stackOffsetRatio": 0.31,
+      "faceUpOffsetRatio": 0.35,
+      "faceDownOffsetRatio": 0.21,
+      "shadowAlpha": 0.2,
+      "shadowScale": 1.17
+    },
+    "colors": {
+      "emptySlot": "rgba(0, 0, 0, 0.15)",
+      "emptySlotBorder": "rgba(0, 0, 0, 0.25)",
+      "emptySlotIcon": "rgba(255, 255, 255, 0.3)"
+    }
+  },
+  "layout": {
+    "marginRatio": 0.02,
+    "hudHeight": 80,
+    "topPaddingRatio": 0.03,
+    "foundationSpacing": 0.7,
+    "cardWidthMax": 120,
+    "cardSpacingMin": 4,
+    "stackOffsetMin": 22,
+    "wasteOverlapRatio": 0.45
+  },
+  "animations": {
+    "snapDuration": 200,
+    "shakeDuration": 200,
+    "shakeAmplitude": 8,
+    "shakeFrequency": 3,
+    "flipDelay": 60,
+    "flipDuration": 120
+  },
+  "hud": {
+    "fontSize": {
+      "mobile": "18px",
+      "desktop": "20px"
+    },
+    "buttonSize": {
+      "mobile": 64,
+      "desktop": 72
+    },
+    "ctaButtonPadding": {
+      "mobile": "16px 48px",
+      "desktop": "20px 64px"
+    },
+    "ctaButtonFontSize": {
+      "mobile": "22px",
+      "desktop": "26px"
+    },
+    "pillBackground": "linear-gradient(135deg, rgba(45, 134, 89, 0.85) 0%, rgba(30, 90, 58, 0.85) 100%)",
+    "ctaButtonBackground": "linear-gradient(180deg, #7FD45B 0%, #5BAB3A 100%)",
+    "circularButtonBackground": "#5BA3E8",
+    "circularButtonColorDarken": -0.2
+  }
+}

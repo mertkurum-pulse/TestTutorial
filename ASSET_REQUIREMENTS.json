@@ -1,0 +1,217 @@
+{
+  "assetRequirements": {
+    "description": "Asset list for modern mobile casual Solitaire game. Replace placeholder visuals with these professional assets.",
+    "assets": [
+      {
+        "id": "background_main",
+        "type": "texture",
+        "path": "assets/backgrounds/green_felt.png",
+        "description": "Green felt seamless background texture, casino-like with subtle fabric pattern",
+        "recommendedSize": "1080x1920",
+        "notes": "Should have slight texture/grain for depth. Mid-saturation green (#2d8659 to #1e5a3a gradient)"
+      },
+      {
+        "id": "card_front_base",
+        "type": "sprite",
+        "path": "assets/cards/card_front_white.png",
+        "description": "White card front base with rounded corners and subtle border",
+        "recommendedSize": "180x252",
+        "notes": "Clean white with light gray inner border, 8-10px border radius"
+      },
+      {
+        "id": "card_back_blue",
+        "type": "sprite",
+        "path": "assets/cards/card_back_blue.png",
+        "description": "Blue patterned card back with geometric design",
+        "recommendedSize": "180x252",
+        "notes": "Blue gradient (#5BA3E8 to #3A7FBD) with diagonal white pattern, rounded corners, white border"
+      },
+      {
+        "id": "card_shadow",
+        "type": "sprite",
+        "path": "assets/cards/card_shadow.png",
+        "description": "Soft drop shadow for cards (transparent PNG)",
+        "recommendedSize": "200x272",
+        "notes": "Gaussian blur, offset down and slightly right, 30% opacity black"
+      },
+      {
+        "id": "suit_hearts",
+        "type": "sprite",
+        "path": "assets/cards/suit_heart.png",
+        "description": "Red heart suit symbol, clean and bold",
+        "recommendedSize": "128x128",
+        "notes": "Bright red (#E63946), suitable for center of card display"
+      },
+      {
+        "id": "suit_diamonds",
+        "type": "sprite",
+        "path": "assets/cards/suit_diamond.png",
+        "description": "Red diamond suit symbol, clean and bold",
+        "recommendedSize": "128x128",
+        "notes": "Bright red (#E63946), suitable for center of card display"
+      },
+      {
+        "id": "suit_clubs",
+        "type": "sprite",
+        "path": "assets/cards/suit_club.png",
+        "description": "Black club suit symbol, clean and bold",
+        "recommendedSize": "128x128",
+        "notes": "Dark black/gray (#1d1d1d), suitable for center of card display"
+      },
+      {
+        "id": "suit_spades",
+        "type": "sprite",
+        "path": "assets/cards/suit_spade.png",
+        "description": "Black spade suit symbol, clean and bold",
+        "recommendedSize": "128x128",
+        "notes": "Dark black/gray (#1d1d1d), suitable for center of card display"
+      },
+      {
+        "id": "icon_pause",
+        "type": "sprite",
+        "path": "assets/ui/icon_pause.png",
+        "description": "Pause icon (two vertical bars)",
+        "recommendedSize": "64x64",
+        "notes": "White color, simple and clean design for circular button"
+      },
+      {
+        "id": "icon_undo",
+        "type": "sprite",
+        "path": "assets/ui/icon_undo.png",
+        "description": "Undo icon (curved arrow pointing left/counterclockwise)",
+        "recommendedSize": "64x64",
+        "notes": "White color, simple and clean design for circular button"
+      },
+      {
+        "id": "button_primary_bg",
+        "type": "9-slice",
+        "path": "assets/ui/button_green_pill.png",
+        "description": "Large green pill-shaped button background",
+        "recommendedSize": "400x100",
+        "notes": "Bright green gradient (#7FD45B to #5BAB3A), rounded ends (50px radius), with inner shadow at bottom for depth"
+      },
+      {
+        "id": "button_circular_bg",
+        "type": "sprite",
+        "path": "assets/ui/button_blue_circle.png",
+        "description": "Circular button background for Pause/Undo",
+        "recommendedSize": "144x144",
+        "notes": "Blue gradient (#5BA3E8 to darker), perfect circle, with inner shadow for 3D effect"
+      },
+      {
+        "id": "hud_pill_bg",
+        "type": "9-slice",
+        "path": "assets/ui/hud_pill_green.png",
+        "description": "Pill-shaped background for HUD elements (timer, moves counter)",
+        "recommendedSize": "200x60",
+        "notes": "Semi-transparent dark green with slight blur/glass effect, rounded (24px radius)"
+      },
+      {
+        "id": "empty_slot_foundation_hearts",
+        "type": "sprite",
+        "path": "assets/ui/foundation_slot_hearts.png",
+        "description": "Empty foundation slot with faded heart symbol",
+        "recommendedSize": "180x252",
+        "notes": "Semi-transparent with subtle heart icon in center, rounded corners"
+      },
+      {
+        "id": "empty_slot_foundation_diamonds",
+        "type": "sprite",
+        "path": "assets/ui/foundation_slot_diamonds.png",
+        "description": "Empty foundation slot with faded diamond symbol",
+        "recommendedSize": "180x252",
+        "notes": "Semi-transparent with subtle diamond icon in center, rounded corners"
+      },
+      {
+        "id": "empty_slot_foundation_clubs",
+        "type": "sprite",
+        "path": "assets/ui/foundation_slot_clubs.png",
+        "description": "Empty foundation slot with faded club symbol",
+        "recommendedSize": "180x252",
+        "notes": "Semi-transparent with subtle club icon in center, rounded corners"
+      },
+      {
+        "id": "empty_slot_foundation_spades",
+        "type": "sprite",
+        "path": "assets/ui/foundation_slot_spades.png",
+        "description": "Empty foundation slot with faded spade symbol",
+        "recommendedSize": "180x252",
+        "notes": "Semi-transparent with subtle spade icon in center, rounded corners"
+      },
+      {
+        "id": "win_animation_particles",
+        "type": "sprite_sheet",
+        "path": "assets/effects/confetti_particles.png",
+        "description": "Confetti/celebration particle sprites for win animation",
+        "recommendedSize": "512x512",
+        "notes": "Multiple colorful confetti pieces, can be animated on win condition"
+      },
+      {
+        "id": "card_flip_animation",
+        "type": "sprite_sheet",
+        "path": "assets/effects/card_flip_frames.png",
+        "description": "Card flip animation frames (optional enhancement)",
+        "recommendedSize": "variable",
+        "notes": "Sequence of frames showing card rotating from back to front"
+      },
+      {
+        "id": "tap_highlight",
+        "type": "sprite",
+        "path": "assets/effects/card_highlight.png",
+        "description": "Glow/highlight effect for selected or valid drop target cards",
+        "recommendedSize": "200x280",
+        "notes": "Soft glow around card border, semi-transparent white or yellow"
+      },
+      {
+        "id": "font_custom_bold",
+        "type": "font",
+        "path": "assets/fonts/GameFont-Bold.ttf",
+        "description": "Custom bold font for card ranks and UI text (optional)",
+        "notes": "Chunky, friendly, readable font suitable for casual mobile games"
+      }
+    ],
+    "placeholderInfo": {
+      "currentImplementation": "The code currently uses placeholder visuals:",
+      "placeholders": [
+        "Background: Radial gradient with pixel texture pattern",
+        "Cards: Canvas-drawn white rectangles with rounded corners",
+        "Card backs: Blue gradient with diagonal line pattern",
+        "Suit symbols: Unicode text characters (♥ ♦ ♣ ♠)",
+        "Buttons: CSS gradients with shadows",
+        "HUD pills: Semi-transparent CSS backgrounds with backdrop-filter",
+        "Icons: Unicode/emoji characters (❚❚ for pause, ↶ for undo)"
+      ]
+    },
+    "implementationPriority": {
+      "critical": [
+        "card_front_base",
+        "card_back_blue",
+        "suit_hearts",
+        "suit_diamonds",
+        "suit_clubs",
+        "suit_spades"
+      ],
+      "high": [
+        "background_main",
+        "card_shadow",
+        "button_primary_bg",
+        "icon_pause",
+        "icon_undo"
+      ],
+      "medium": [
+        "button_circular_bg",
+        "hud_pill_bg",
+        "empty_slot_foundation_hearts",
+        "empty_slot_foundation_diamonds",
+        "empty_slot_foundation_clubs",
+        "empty_slot_foundation_spades"
+      ],
+      "low": [
+        "win_animation_particles",
+        "card_flip_animation",
+        "tap_highlight",
+        "font_custom_bold"
+      ]
+    }
+  }
+}
